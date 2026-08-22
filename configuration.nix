@@ -64,7 +64,7 @@
     settings = {
       Autologin = {
         Session = "plasma.desktop";
-        User = "john";
+        User = "reihori";
       };
     };
   };
@@ -105,8 +105,8 @@
     description = "Reihori";
     extraGroups = [ "networkmanager" "wheel" ];
     packages = with pkgs; [
-      kdePackages.kate
-    #  thunderbird
+      # kdePackages.kate
+      # thunderbird
     ];
     shell = pkgs.zsh;
   };
@@ -117,6 +117,26 @@
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages = with pkgs; [
+    bat
+    brave
+    chezmoi
+    curl
+    eza
+    fastfetch
+    fd
+    fzf
+    gh
+    git
+    mise
+    neovim
+    ripgrep
+    sheldon
+    starship
+    uv
+    vim
+    wget
+    wl-clipboard
+    zoxide
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
