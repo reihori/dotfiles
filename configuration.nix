@@ -132,8 +132,10 @@
     mise
     mpv
     neovim
+    proton-vpn
     ripgrep
     sheldon
+    simplenote
     starship
     uv
     vim
