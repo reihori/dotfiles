@@ -108,6 +108,10 @@
     shell = pkgs.zsh;
   };
 
+  fonts.packages = with pkgs; [
+    nerd-fonts.jetbrains-mono
+  ];
+
   programs.bash.enable = true;
   programs.kdeconnect.enable = true;
   programs.wireshark.enable = true;
@@ -141,6 +145,7 @@
     wget
     wireshark
     wl-clipboard
+    zed-editor
     zoxide
   ];
 
