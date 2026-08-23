@@ -103,15 +103,7 @@
     isNormalUser = true;
     description = "reihori";
     extraGroups = [ "networkmanager" "wheel" "docker" "wireshark" ];
-    packages = with pkgs; [
-      #kdePackages.kate
-      #thunderbird
-    ];
     shell = pkgs.zsh;
-  };
-
-  virtualisation.docker = {
-    enable = true;
   };
 
   programs.kdeconnect.enable = true;
@@ -137,6 +129,7 @@
     neovim
     proton-vpn
     ripgrep
+    rustdesk-flutter
     sheldon
     simplenote
     starship
@@ -161,6 +154,10 @@
 
   # Enable the OpenSSH daemon.
   #services.openssh.enable = true;
+
+  virtualisation.docker = {
+    enable = true;
+  };
 
   # Open ports in the firewall.
   #networking.firewall.allowedTCPPorts = [ ... ];
