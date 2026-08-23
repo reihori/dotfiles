@@ -14,6 +14,8 @@
 
   nixpkgs.config.allowUnfree = true;
 
+  programs.nix-ld.enable = true;
+
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
@@ -106,6 +108,7 @@
     shell = pkgs.zsh;
   };
 
+  programs.bash.enable = true;
   programs.kdeconnect.enable = true;
   programs.wireshark.enable = true;
   programs.zsh.enable = true;
@@ -139,7 +142,6 @@
     wireshark
     wl-clipboard
     zoxide
-    zsh
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
