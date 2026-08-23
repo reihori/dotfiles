@@ -102,8 +102,8 @@
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users."reihori" = {
     isNormalUser = true;
-    description = "Reihori";
-    extraGroups = [ "networkmanager" "wheel" ];
+    description = "reihori";
+    extraGroups = [ "networkmanager" "wheel" "wireshark" ];
     packages = with pkgs; [
       # kdePackages.kate
       # thunderbird
@@ -111,8 +111,9 @@
     shell = pkgs.zsh;
   };
 
-  programs.zsh.enable = true;
   programs.kdeconnect.enable = true;
+  programs.wireshark.enable = true;
+  programs.zsh.enable = true;
 
   # List packages installed in system profile. To search, run:
   # $ nix search wget
@@ -135,8 +136,10 @@
     uv
     vim
     wget
+    wireshark
     wl-clipboard
     zoxide
+    zsh
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
