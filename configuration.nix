@@ -74,7 +74,7 @@
   services.xserver.xkb = {
     layout = "jp";
     variant = "";
-    options = "ctrl:nocaps";
+    options = "ctrl:nocaps,altwin:menu_win";
   };
 
   # Enable CUPS to print documents.
@@ -103,12 +103,16 @@
   users.users."reihori" = {
     isNormalUser = true;
     description = "reihori";
-    extraGroups = [ "networkmanager" "wheel" "wireshark" ];
+    extraGroups = [ "networkmanager" "wheel" "docker" "wireshark" ];
     packages = with pkgs; [
       # kdePackages.kate
       # thunderbird
     ];
     shell = pkgs.zsh;
+  };
+
+  virtualisation.docker = {
+    enable = true;
   };
 
   programs.kdeconnect.enable = true;
