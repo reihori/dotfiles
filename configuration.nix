@@ -30,6 +30,11 @@
   # Enable networking
   networking.networkmanager.enable = true;
 
+  hardware.bluetooth = {
+    enable = true;
+    powerOnBoot = false;
+  };
+
   # Set your time zone.
   time.timeZone = "Asia/Tokyo";
 
@@ -128,6 +133,7 @@
     eza
     fastfetch
     fd
+    ffmpeg
     fzf
     gh
     git
