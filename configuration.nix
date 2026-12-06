@@ -5,30 +5,37 @@
 { config, pkgs, ... }:
 
 {
-  imports =
-    [ # Include the results of the hardware scan.
-      ./hardware-configuration.nix
-    ];
+  imports = [
+    # Include the results of the hardware scan.
+    ./hardware-configuration.nix
+  ];
 
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
 
   nixpkgs.config.allowUnfree = true;
 
-  programs.nix-ld.enable = true;
-
   # Bootloader.
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
+  boot.loader = {
+    systemd-boot.enable = true;
+    efi.canTouchEfiVariables = true;
+  };
 
-  networking.hostName = "macbook"; # Define your hostname.
-  #networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
-
-  # Configure network proxy if necessary
-  #networking.proxy.default = "http://user:password@proxy:port/";
-  #networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
-
-  # Enable networking
-  networking.networkmanager.enable = true;
+  # Networking
+  networking = {
+    hostName = "macbook";
+    networkmanager.enable = true;
+    #wireless.enable = true; # Enables wireless support via wpa_supplicant.
+    # Configure a network proxy if necessary.
+    #proxy.default = "http://user:password@proxy:port/";
+    #proxy.noProxy = "127.0.0.1,localhost,internal.domain";
+    # Open ports in the firewall as needed.
+    #firewall.allowedTCPPorts = [ ];
+    #firewall.allowedUDPPorts = [ ];
+    #firewall.enable = false;
+  };
 
   hardware.bluetooth = {
     enable = true;
@@ -38,56 +45,49 @@
   # Set your time zone.
   time.timeZone = "Asia/Tokyo";
 
-  # Select internationalisation properties.
-  i18n.defaultLocale = "en_US.UTF-8";
-
-  i18n.extraLocaleSettings = {
-    LC_ADDRESS = "ja_JP.UTF-8";
-    LC_IDENTIFICATION = "ja_JP.UTF-8";
-    LC_MEASUREMENT = "ja_JP.UTF-8";
-    LC_MONETARY = "ja_JP.UTF-8";
-    LC_NAME = "ja_JP.UTF-8";
-    LC_NUMERIC = "ja_JP.UTF-8";
-    LC_PAPER = "ja_JP.UTF-8";
-    LC_TELEPHONE = "ja_JP.UTF-8";
-    LC_TIME = "ja_JP.UTF-8";
-  };
-
-  i18n.inputMethod = {
-    enable = true;
-    type = "fcitx5";
-    fcitx5.addons = with pkgs; [
-      fcitx5-mozc
-    ];
-  };
-
-  # Enable the X11 windowing system.
-  # You can disable this if you're only using the Wayland session.
-  #services.xserver.enable = true;
-
-  # Enable the KDE Plasma Desktop Environment.
-  services.displayManager.sddm = {
-    enable = true;
-    settings = {
-      Autologin = {
-        Session = "plasma.desktop";
-        User = "reihori";
-      };
+  # Internationalisation and input method.
+  i18n = {
+    defaultLocale = "en_US.UTF-8";
+    extraLocaleSettings = {
+      LC_ADDRESS = "ja_JP.UTF-8";
+      LC_IDENTIFICATION = "ja_JP.UTF-8";
+      LC_MEASUREMENT = "ja_JP.UTF-8";
+      LC_MONETARY = "ja_JP.UTF-8";
+      LC_NAME = "ja_JP.UTF-8";
+      LC_NUMERIC = "ja_JP.UTF-8";
+      LC_PAPER = "ja_JP.UTF-8";
+      LC_TELEPHONE = "ja_JP.UTF-8";
+      LC_TIME = "ja_JP.UTF-8";
+    };
+    inputMethod = {
+      enable = true;
+      type = "fcitx5";
+      fcitx5.addons = with pkgs; [
+        fcitx5-mozc
+      ];
     };
   };
-  services.desktopManager.plasma6.enable = true;
 
-  # Configure keymap in X11
+  # Desktop environment and input devices.
+  # Enable X11 if needed; this configuration uses Wayland.
+  #services.xserver.enable = true;
+  services = {
+    desktopManager.plasma6.enable = true;
+    displayManager = {
+      plasma-login-manager.enable = true;
+      autoLogin.user = "reihori";
+    };
+  };
   services.xserver.xkb = {
     layout = "jp";
     variant = "";
     options = "ctrl:nocaps,altwin:menu_win";
   };
-
-  # Enable CUPS to print documents.
   services.printing.enable = true;
+  # Touchpad support is enabled by the desktop manager by default.
+  #services.xserver.libinput.enable = true;
 
-  # Enable sound with pipewire.
+  # Audio.
   services.pulseaudio.enable = false;
   security.rtkit.enable = true;
   services.pipewire = {
@@ -102,34 +102,36 @@
     #media-session.enable = true;
   };
 
-  # Enable touchpad support (enabled default in most desktopManager).
-  #services.xserver.libinput.enable = true;
-
-  # Define a user account. Don't forget to set a password with ‘passwd’.
+  # User accounts and SSH access.
   users.users."reihori" = {
     isNormalUser = true;
     description = "reihori";
-    extraGroups = [ "networkmanager" "wheel" "docker" "wireshark" ];
+    extraGroups = [
+      "networkmanager"
+      "wheel"
+      "docker"
+      "wireshark"
+    ];
+    openssh.authorizedKeys.keys = [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHvsy05g8ba6WusAb1H/W2X8oMPj1Bdum0J5awquejUq reiho@thinkcentre"
+    ];
   };
 
   fonts.packages = with pkgs; [
     nerd-fonts.jetbrains-mono
   ];
 
-  programs.fish.enable = true;
-  programs.tmux.enable = true;
-  programs.wireshark.enable = true;
-
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages = with pkgs; [
+    # GUI
     audacity
     brave
     mpv
     proton-vpn
     simplenote
     zed-editor
-
+    # CLI
     bat
     chezmoi
     curl
@@ -150,6 +152,14 @@
     zoxide
   ];
 
+  # Programs and tools enabled through NixOS modules.
+  programs = {
+    nix-ld.enable = true;
+    fish.enable = true;
+    tmux.enable = true;
+    wireshark.enable = true;
+  };
+
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
   #programs.mtr.enable = true;
@@ -169,10 +179,8 @@
       PermitRootLogin = "no";
     };
   };
-  users.users.reihori.openssh.authorizedKeys.keys = [
-    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHvsy05g8ba6WusAb1H/W2X8oMPj1Bdum0J5awquejUq reiho@thinkcentre"
-  ];
 
+  # Samba share and its dedicated account.
   services.samba = {
     enable = true;
     openFirewall = true;
@@ -192,11 +200,13 @@
       };
     };
   };
-  users.users.smbuser = {
-    isSystemUser = true;
-    group = "smbuser";
+  users = {
+    users.smbuser = {
+      isSystemUser = true;
+      group = "smbuser";
+    };
+    groups.smbuser = { };
   };
-  users.groups.smbuser = {};
   systemd.tmpfiles.rules = [
     "d /srv/samba/share 0770 smbuser smbuser -"
   ];
@@ -205,12 +215,6 @@
     enable = true;
   };
 
-  # Open ports in the firewall.
-  #networking.firewall.allowedTCPPorts = [ ... ];
-  #networking.firewall.allowedUDPPorts = [ ... ];
-  # Or disable the firewall altogether.
-  #networking.firewall.enable = false;
-
   # This value determines the NixOS release from which the default
   # settings for stateful data, like file locations and database versions
   # on your system were taken. It‘s perfectly fine and recommended to leave
@@ -218,5 +222,4 @@
   # Before changing this value read the documentation for this option
   # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
   system.stateVersion = "26.05"; # Did you read the comment?
-
 }
