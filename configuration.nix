@@ -109,8 +109,6 @@
     extraGroups = [
       "networkmanager"
       "wheel"
-      "docker"
-      "wireshark"
     ];
     openssh.authorizedKeys.keys = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHvsy05g8ba6WusAb1H/W2X8oMPj1Bdum0J5awquejUq reiho@thinkcentre"
@@ -134,6 +132,7 @@
     # CLI
     bat
     chezmoi
+    codex
     curl
     eza
     fastfetch
@@ -157,7 +156,6 @@
     nix-ld.enable = true;
     fish.enable = true;
     tmux.enable = true;
-    wireshark.enable = true;
   };
 
   # Some programs need SUID wrappers, can be configured further or are
@@ -210,10 +208,6 @@
   systemd.tmpfiles.rules = [
     "d /srv/samba/share 0770 smbuser smbuser -"
   ];
-
-  virtualisation.docker = {
-    enable = true;
-  };
 
   # This value determines the NixOS release from which the default
   # settings for stateful data, like file locations and database versions
