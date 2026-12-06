@@ -110,24 +110,27 @@
     isNormalUser = true;
     description = "reihori";
     extraGroups = [ "networkmanager" "wheel" "docker" "wireshark" ];
-    shell = pkgs.zsh;
   };
 
   fonts.packages = with pkgs; [
     nerd-fonts.jetbrains-mono
   ];
 
-  programs.bash.enable = true;
-  programs.kdeconnect.enable = true;
+  programs.fish.enable = true;
+  programs.tmux.enable = true;
   programs.wireshark.enable = true;
-  programs.zsh.enable = true;
 
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages = with pkgs; [
     audacity
-    bat
     brave
+    mpv
+    proton-vpn
+    simplenote
+    zed-editor
+
+    bat
     chezmoi
     curl
     eza
@@ -137,21 +140,13 @@
     fzf
     gh
     git
-    mise
-    mpv
     neovim
-    proton-vpn
     ripgrep
-    rustdesk-flutter
-    sheldon
-    simplenote
     starship
     uv
     vim
     wget
-    wireshark
     wl-clipboard
-    zed-editor
     zoxide
   ];
 
@@ -166,7 +161,45 @@
   # List services that you want to enable:
 
   # Enable the OpenSSH daemon.
-  #services.openssh.enable = true;
+  services.openssh = {
+    enable = true;
+    settings = {
+      PasswordAuthentication = false;
+      KbdInteractiveAuthentication = false;
+      PermitRootLogin = "no";
+    };
+  };
+  users.users.reihori.openssh.authorizedKeys.keys = [
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHvsy05g8ba6WusAb1H/W2X8oMPj1Bdum0J5awquejUq reiho@thinkcentre"
+  ];
+
+  services.samba = {
+    enable = true;
+    openFirewall = true;
+    settings = {
+      global = {
+        "workgroup" = "WORKGROUP";
+        "server string" = "NixOS";
+        "security" = "user";
+        "map to guest" = "Never";
+      };
+      share = {
+        "path" = "/srv/samba/share";
+        "browseable" = "yes";
+        "read only" = "no";
+        "guest ok" = "no";
+        "valid users" = "smbuser";
+      };
+    };
+  };
+  users.users.smbuser = {
+    isSystemUser = true;
+    group = "smbuser";
+  };
+  users.groups.smbuser = {};
+  systemd.tmpfiles.rules = [
+    "d /srv/samba/share 0770 smbuser smbuser -"
+  ];
 
   virtualisation.docker = {
     enable = true;
