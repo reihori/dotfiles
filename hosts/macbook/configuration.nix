@@ -139,7 +139,6 @@
   # Programs and tools enabled through NixOS modules.
   programs = {
     nix-ld.enable = true;
-    tmux.enable = true;
     zsh.enable = true;
   };
 
