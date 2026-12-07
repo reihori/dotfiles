@@ -130,25 +130,9 @@
     simplenote
     zed-editor
     # CLI
-    bat
-    chezmoi
-    codex
     curl
-    eza
-    fastfetch
-    fd
-    ffmpeg
-    fzf
-    gh
-    git
-    neovim
-    ripgrep
-    starship
-    uv
     vim
     wget
-    wl-clipboard
-    zoxide
   ];
 
   # Programs and tools enabled through NixOS modules.
