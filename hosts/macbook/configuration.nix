@@ -106,6 +106,7 @@
   users.users."reihori" = {
     isNormalUser = true;
     description = "reihori";
+    shell = pkgs.zsh;
     extraGroups = [
       "networkmanager"
       "wheel"
@@ -138,8 +139,8 @@
   # Programs and tools enabled through NixOS modules.
   programs = {
     nix-ld.enable = true;
-    fish.enable = true;
     tmux.enable = true;
+    zsh.enable = true;
   };
 
   # Some programs need SUID wrappers, can be configured further or are
