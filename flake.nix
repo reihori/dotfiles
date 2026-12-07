@@ -23,7 +23,10 @@
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
             home-manager.sharedModules = [ nixvim.homeModules.nixvim ];
-            home-manager.users.reihori = ./home/macbook.nix;
+            home-manager.users.reihori = { pkgs, ... }: {
+              imports = [ ./home/common.nix ];
+              home.packages = [ pkgs.wl-clipboard ];
+            };
           }
         ];
       };
