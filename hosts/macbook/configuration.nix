@@ -1,12 +1,7 @@
-# Edit this configuration file to define what should be installed on
-# your system.  Help is available in the configuration.nix(5) man page
-# and in the NixOS manual (accessible by running ‘nixos-help’).
-
 { config, pkgs, ... }:
 
 {
   imports = [
-    # Include the results of the hardware scan.
     ./hardware-configuration.nix
   ];
 
@@ -17,13 +12,11 @@
 
   nixpkgs.config.allowUnfree = true;
 
-  # Bootloader.
   boot.loader = {
     systemd-boot.enable = true;
     efi.canTouchEfiVariables = true;
   };
 
-  # Networking
   networking = {
     hostName = "macbook";
     networkmanager.enable = true;
@@ -42,10 +35,8 @@
     powerOnBoot = false;
   };
 
-  # Set your time zone.
   time.timeZone = "Asia/Tokyo";
 
-  # Internationalisation and input method.
   i18n = {
     defaultLocale = "en_US.UTF-8";
     extraLocaleSettings = {
@@ -68,26 +59,30 @@
     };
   };
 
-  # Desktop environment and input devices.
   # Enable X11 if needed; this configuration uses Wayland.
   #services.xserver.enable = true;
-  services = {
-    desktopManager.plasma6.enable = true;
-    displayManager = {
-      plasma-login-manager.enable = true;
-      autoLogin.user = "reihori";
+
+  services.displayManager = {
+    plasma-login-manager.enable = true;
+    autoLogin = {
+      enable = true;
+      user = "reihori";
     };
   };
+
+  services.desktopManager.plasma6.enable = true;
+
   services.xserver.xkb = {
     layout = "jp";
     variant = "";
     options = "ctrl:nocaps,altwin:menu_win";
   };
-  services.printing.enable = true;
+
   # Touchpad support is enabled by the desktop manager by default.
   #services.xserver.libinput.enable = true;
 
-  # Audio.
+  services.printing.enable = true;
+
   services.pulseaudio.enable = false;
   security.rtkit.enable = true;
   services.pipewire = {
@@ -102,7 +97,6 @@
     #media-session.enable = true;
   };
 
-  # User accounts and SSH access.
   users.users."reihori" = {
     isNormalUser = true;
     description = "reihori";
@@ -120,23 +114,12 @@
     nerd-fonts.jetbrains-mono
   ];
 
-  # List packages installed in system profile. To search, run:
-  # $ nix search wget
   environment.systemPackages = with pkgs; [
-    # GUI
-    audacity
-    brave
-    mpv
-    proton-vpn
-    simplenote
-    zed-editor
-    # CLI
     curl
     vim
     wget
   ];
 
-  # Programs and tools enabled through NixOS modules.
   programs = {
     nix-ld.enable = true;
     zsh.enable = true;
@@ -150,9 +133,6 @@
   #  enableSSHSupport = true;
   #};
 
-  # List services that you want to enable:
-
-  # Enable the OpenSSH daemon.
   services.openssh = {
     enable = true;
     settings = {
@@ -162,7 +142,6 @@
     };
   };
 
-  # Samba share and its dedicated account.
   services.samba = {
     enable = true;
     openFirewall = true;

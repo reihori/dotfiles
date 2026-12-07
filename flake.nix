@@ -25,7 +25,13 @@
             home-manager.sharedModules = [ nixvim.homeModules.nixvim ];
             home-manager.users.reihori = { pkgs, ... }: {
               imports = [ ./home/common.nix ];
-              home.packages = [ pkgs.wl-clipboard ];
+              home.packages = with pkgs; [
+                # GUI
+                brave
+                zed-editor
+                # CLI
+                wl-clipboard
+              ];
             };
           }
         ];
