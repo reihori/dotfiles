@@ -3,17 +3,17 @@
 {
   xdg.enable = true;
 
-  home.packages = [ pkgs.trash-cli ];
-
-  home.sessionVariables = {
-    LANG = "en_US.UTF-8";
-    LC_COLLATE = "C";
-    LC_TIME = "C";
-    EDITOR = "nvim";
-    VISUAL = "nvim";
+  home = {
+    stateVersion = "26.05";
+    packages = [ pkgs.trash-cli ];
+    sessionVariables = {
+      LANG = "en_US.UTF-8";
+      LC_COLLATE = "C";
+      LC_TIME = "C";
+      EDITOR = "nvim";
+      VISUAL = "nvim";
+    };
   };
-
-  home.stateVersion = "26.05";
 
   programs = {
     bat.enable = true;
@@ -63,6 +63,11 @@
     zoxide.enable = true;
     zsh = {
       enable = true;
+      autosuggestion = {
+        enable = true;
+        strategy = [ "history" "completion" ];
+      };
+      syntaxHighlighting.enable = true;
       history = {
         size = 100000;
         save = 100000;
