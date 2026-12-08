@@ -20,18 +20,20 @@
           ./hosts/macbook/configuration.nix
           home-manager.nixosModules.home-manager
           {
-            home-manager.useGlobalPkgs = true;
-            home-manager.useUserPackages = true;
-            home-manager.sharedModules = [ nixvim.homeModules.nixvim ];
-            home-manager.users.reihori = { pkgs, ... }: {
-              imports = [ ./home/common.nix ];
-              home.packages = with pkgs; [
-                # GUI
-                brave
-                zed-editor
-                # CLI
-                wl-clipboard
-              ];
+            home-manager = {
+              useGlobalPkgs = true;
+              useUserPackages = true;
+              sharedModules = [ nixvim.homeModules.nixvim ];
+              users.reihori = { pkgs, ... }: {
+                imports = [ ./home/common.nix ];
+                home.packages = with pkgs; [
+                  # CLI
+                  wl-clipboard
+                  # GUI
+                  brave
+                  zed-editor
+                ];
+              };
             };
           }
         ];
