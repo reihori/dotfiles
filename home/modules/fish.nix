@@ -34,27 +34,41 @@
       ll = "eza -lg";
       lla = "eza -alg";
     };
-    interactiveShellInit = ''
-      set -g fish_greeting
-      function list_after_cd --on-variable PWD
-        eza -a
-      end
-      function zoxide_interactive_widget
+    binds = {
+      "alt-z".command = "zoxide_interactive_widget";
+      "alt-z-insert" = {
+        name = "alt-z";
+        mode = "insert";
+        command = "zoxide_interactive_widget";
+      };
+      "alt-h".command = "insert_home_widget";
+      "alt-h-insert" = {
+        name = "alt-h";
+        mode = "insert";
+        command = "insert_home_widget";
+      };
+      "alt-l".command = "append_pipe_widget";
+      "alt-l-insert" = {
+        name = "alt-l";
+        mode = "insert";
+        command = "append_pipe_widget";
+      };
+    };
+    functions = {
+      list_after_cd = {
+        onVariable = "PWD";
+        body = "status is-interactive; and eza -a";
+      };
+      zoxide_interactive_widget = ''
         zi
         commandline --function repaint
-      end
-      function insert_home_widget
-        commandline --insert '~/'
-      end
-      function append_pipe_widget
+      '';
+      insert_home_widget = "commandline --insert '~/'";
+      append_pipe_widget = ''
         commandline --append ' | '
         commandline --function end-of-buffer
-      end
-      for mode in default insert
-        bind --mode $mode alt-z zoxide_interactive_widget
-        bind --mode $mode alt-h insert_home_widget
-        bind --mode $mode alt-l append_pipe_widget
-      end
-    '';
+      '';
+    };
+    interactiveShellInit = "set -g fish_greeting";
   };
 }
