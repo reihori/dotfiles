@@ -35,23 +35,29 @@
       lla = "eza -alg";
     };
     binds = {
-      "alt-z".command = "zoxide_interactive_widget";
-      "alt-z-insert" = {
-        name = "alt-z";
-        mode = "insert";
-        command = "zoxide_interactive_widget";
-      };
       "alt-h".command = "insert_home_widget";
       "alt-h-insert" = {
         name = "alt-h";
         mode = "insert";
         command = "insert_home_widget";
       };
-      "alt-l".command = "append_pipe_widget";
+      "alt-j".command = "append_pipe_widget";
+      "alt-j-insert" = {
+        name = "alt-j";
+        mode = "insert";
+        command = "append_pipe_widget";
+      };
+      "alt-l".command = "append_less_widget";
       "alt-l-insert" = {
         name = "alt-l";
         mode = "insert";
-        command = "append_pipe_widget";
+        command = "append_less_widget";
+      };
+      "alt-z".command = "zoxide_interactive_widget";
+      "alt-z-insert" = {
+        name = "alt-z";
+        mode = "insert";
+        command = "zoxide_interactive_widget";
       };
     };
     functions = {
@@ -59,14 +65,18 @@
         onVariable = "PWD";
         body = "status is-interactive; and eza -a";
       };
-      zoxide_interactive_widget = ''
-        zi
-        commandline --function repaint
-      '';
       insert_home_widget = "commandline --insert '~/'";
       append_pipe_widget = ''
         commandline --append ' | '
         commandline --function end-of-buffer
+      '';
+      append_less_widget = ''
+        commandline --append ' &| less'
+        commandline --function end-of-buffer
+      '';
+      zoxide_interactive_widget = ''
+        zi
+        commandline --function repaint
       '';
     };
     interactiveShellInit = "set -g fish_greeting";
