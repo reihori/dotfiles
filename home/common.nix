@@ -24,7 +24,13 @@
   programs = {
     bat.enable = true;
     codex.enable = true;
-    eza.enable = true;
+    eza = {
+      enable = true;
+      extraOptions = [
+        "--group-directories-first"
+        "--time-style=long-iso"
+      ];
+    };
     fastfetch.enable = true;
     fd.enable = true;
     fzf.enable = true;
