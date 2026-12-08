@@ -30,17 +30,14 @@
       v = "nvim";
     };
     shellAliases = {
-      l = "eza --group-directories-first";
-      la = "eza -a --group-directories-first";
-      ll = "eza -lg --group-directories-first --time-style=long-iso";
-      lla = "eza -alg --group-directories-first --time-style=long-iso";
-      ls = "eza --group-directories-first";
-      lt = "eza --tree --group-directories-first";
+      l = "eza";
+      ll = "eza -lg";
+      lla = "eza -alg";
     };
     interactiveShellInit = ''
       set -g fish_greeting
       function list_after_cd --on-variable PWD
-        eza -a --group-directories-first
+        eza -a
       end
       function zoxide_interactive_widget
         zi
