@@ -63,7 +63,6 @@
       };
     };
     tmux.enable = true;
-    uv.enable = true;
     zoxide.enable = true;
   };
 }
