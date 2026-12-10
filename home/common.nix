@@ -20,8 +20,6 @@
       VISUAL = "nvim";
     };
     packages = with pkgs; [
-      ffmpeg
-      imagemagick
       trash-cli
     ];
   };
