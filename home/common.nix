@@ -62,7 +62,22 @@
         };
       };
     };
-    tmux.enable = true;
+    tmux = {
+      enable = true;
+      prefix = "C-a";
+      escapeTime = 50;
+      mouse = true;
+      keyMode = "vi";
+      extraConfig = ''
+        bind s split-window -v
+        bind v split-window -h
+        bind h select-pane -L
+        bind j select-pane -D
+        bind k select-pane -U
+        bind l select-pane -R
+        set -g status-right ""
+      '';
+    };
     zoxide.enable = true;
   };
 }
