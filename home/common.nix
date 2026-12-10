@@ -10,8 +10,7 @@
 
   home = {
     stateVersion = "26.05";
-    backupFileExtension = "backup";
-    packages = [ pkgs.trash-cli ];
+    backupFileExtension = "bak";
     sessionVariables = {
       LANG = "en_US.UTF-8";
       LC_COLLATE = "C";
@@ -19,6 +18,11 @@
       EDITOR = "nvim";
       VISUAL = "nvim";
     };
+    packages = with pkgs; [
+      ffmpeg
+      imagemagick
+      trash-cli
+    ];
   };
 
   programs = {
