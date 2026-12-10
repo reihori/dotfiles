@@ -4,6 +4,7 @@
   imports = [
     ./modules/bash.nix
     ./modules/fish.nix
+    ./modules/nixvim.nix
   ];
 
   xdg.enable = true;
@@ -49,7 +50,6 @@
         init.defaultBranch = "main";
       };
     };
-    nixvim.enable = true;
     ripgrep.enable = true;
     starship = {
       enable = true;
